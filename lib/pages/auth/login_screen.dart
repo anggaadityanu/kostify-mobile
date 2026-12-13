@@ -82,6 +82,7 @@ class _LoginScreenState extends State<LoginScreen> {
         throw ApiException('Google tidak mengembalikan token.');
       }
       final role = await AuthRepository.loginWithGoogle(accessToken);
+      await PushService.sendToken();
       if (!mounted) return;
       _goHome(role);
     } on ApiException catch (e) {

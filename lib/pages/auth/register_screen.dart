@@ -1,3 +1,4 @@
+import '../../services/push_service.dart';
 import 'package:flutter/material.dart';
 import '../../config/theme/app_colors.dart';
 import '../../utils/validators.dart';
@@ -65,6 +66,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       }
 
       await AuthRepository.loginWithGoogle(idToken);
+      await PushService.sendToken();
       if (!mounted) return;
       Sesi.sudahLogin.value = true;
       Navigator.pushAndRemoveUntil(

@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import '../repositories/device_repository.dart';
+import 'package:flutter/foundation.dart';
 
 class PushService {
   static String? _token;
@@ -19,6 +21,17 @@ class PushService {
 
   /// Dipanggil setelah login berhasil, karena API butuh token login.
   static Future<void> sendToken() async {
-    if (_token != null) await DeviceRepository.register(_token!);
+    try {
+      final t = _token ?? await FirebaseMessaging.instance.getToken();
+      if (t == null) {
+        debugPrint('PUSH: token FCM belum tersedia');
+        return;
+      }
+      _token = t;
+      await DeviceRepository.register(t);
+      debugPrint('PUSH: token dikirim ke server');
+    } catch (e) {
+      debugPrint('PUSH ERROR: $e');
+    }
   }
 }
