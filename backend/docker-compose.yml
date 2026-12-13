@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: kostify_api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=p455w0rd
+      - DB_NAME=kostify
+      - APP_ENV=local
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-ganti-nanti}
+      - LARAVEL_PUBLIC_DIR=/laravel-public
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+      - ../../kostify/src/storage/app/public:/laravel-public
+    networks:
+      - kostify_default
+
+networks:
+  kostify_default:
+    external: true

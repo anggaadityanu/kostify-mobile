@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "101748384207",
+    "project_id": "kostify-mobile-c94e6",
+    "storage_bucket": "kostify-mobile-c94e6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:101748384207:android:894f206eb48068a1d7f2ba",
+        "android_client_info": {
+          "package_name": "com.example.kostify_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAEc8oFZoObK8rLbyykRrjEjSfMKfEAQ5Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
